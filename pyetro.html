@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mensagem do Pyetro</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora&family=Poppins&family=Roboto+Slab&display=swap" rel="stylesheet" />
+
+<!-- Favicon coração roxo -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%237B3FBF%22><path d=%22M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 1.01 4.5 2.09C13.09 4.01 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z%22/></svg>" type="image/svg+xml">
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding-right: 20px;
+    overflow-y: scroll;
+    font-family: 'Poppins', sans-serif;
+    background: #f9f6f2; /* fundo claro */
+    color: #7B3FBF; /* texto roxo */
+  }
+  body {
+    margin: 0;
+    padding-right: 20px;
+    background: #f9f6f2;
+    color: #7B3FBF;
+  }
+
+  /* Banner vertical */
+  .vertical-banner {
+    position: fixed;
+    top: 0;
+    right: 20px;
+    height: 100vh;
+    width: 120px;
+    background: #7B3FBF; /* roxo */
+    color: white;
+    font-family: 'Great Vibes', cursive;
+    font-size: 56px;
+    letter-spacing: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    user-select: none;
+    box-shadow: -2px 0 8px rgba(123, 63, 191, 0.7);
+    border-left: 2px solid #4a2670; /* roxo escuro */
+    z-index: 1000;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 20px auto 40px auto;
+    padding: 0 20px 40px;
+    text-align: center;
+    color: #7B3FBF; /* garantir texto roxo */
+  }
+
+  h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 56px;
+    color: #7B3FBF;
+    margin-bottom: 0;
+  }
+
+  .contador {
+    margin: 10px auto 30px;
+    font-family: 'Roboto Slab', serif;
+    font-size: 20px;
+    background: #e9dfff; /* lilás claro */
+    border-radius: 15px;
+    padding: 15px 25px;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: inset 0 0 8px #b399ff;
+    color: #4a2670; /* roxo escuro texto */
+  }
+
+  .music-bar {
+    position: relative;
+    background: #7B3FBF;
+    border-radius: 12px;
+    padding: 12px 20px;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(123, 63, 191, 0.6);
+    color: white;
+    user-select: none;
+  }
+
+  .music-bar img {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: block;
+    border: 2px solid #d9b3ff; /* borda lilás */
+  }
+
+  .music-bar .info {
+    flex-grow: 1;
+    text-align: left;
+  }
+  .music-bar .info .title {
+    font-weight: 700;
+    font-size: 18px;
+    color: #dcd0ff; /* lilás mais claro */
+  }
+  .music-bar .info .artist {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-top: 2px;
+    color: #c7b3ff;
+  }
+
+  .play-pause-btn {
+    font-size: 24px;
+    cursor: pointer;
+    user-select: none;
+    background: none;
+    border: none;
+    color: #dcd0ff;
+    margin-left: 10px;
+    flex-shrink: 0;
+    transition: color 0.3s ease;
+  }
+  .play-pause-btn:hover {
+    color: #b099ff;
+  }
+
+  .progress-container {
+    position: relative;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+    cursor: pointer;
+    flex-grow: 2;
+  }
+
+  .progress {
+    background: #dcd0ff;
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+  }
+
+  .time-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    opacity: 0.9;
+    margin-top: 4px;
+    color: #dcd0ff;
+    user-select: none;
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 12px;
+    padding-right: 12px;
+    box-sizing: border-box;
+  }
+
+  .carousel-container {
+    max-width: 360px;
+    height: 720px;
+    margin: 0 auto 30px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(123, 63, 191, 0.3);
+    border: 3px solid #7B3FBF; /* borda roxa */
+  }
+
+  .carousel {
+    display: flex;
+    transition: transform 1.5s ease;
+    height: 720px;
+  }
+
+  .carousel img {
+    width: 360px;
+    height: 720px;
+    flex-shrink: 0;
+    user-select: none;
+    object-fit: cover;
+    border: 2px solid #d9b3ff; /* borda lilás suave */
+    border-radius: 12px;
+  }
+
+  /* Mensagem do Pai */
+  .mensagem-pai {
+    font-family: 'Lora', serif;
+    max-width: 720px;
+    margin: 20px auto 20px;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #7B3FBF;
+    text-align: justify;
+    white-space: pre-wrap;
+  }
+
+  /* Link fim da mensagem */
+  .fim-mensagem {
+    text-align: center;
+    margin-bottom: 40px;
+    font-family: 'Lora', serif;
+    font-size: 18px;
+    color: #7B3FBF;
+  }
+
+  .fim-mensagem a {
+    color: #7B3FBF;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+
+  .fim-mensagem a:hover {
+    color: #4a2670;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 600px) {
+    .container {
+      max-width: 100%;
+      margin: 20px 10px 40px 10px;
+      padding: 0 10px 30px;
+    }
+    .music-bar {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .progress-container {
+      margin-left: 0;
+      flex-grow: 1;
+      width: 100%;
+      order: 3;
+    }
+    .time-info {
+      max-width: 90vw;
+    }
+    .carousel-container {
+      max-width: 90vw;
+      height: calc(90vw * 2);
+    }
+    .carousel img {
+      width: 90vw;
+      height: calc(90vw * 2);
+    }
+    .mensagem-pai {
+      max-width: 90vw;
+      font-size: 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="vertical-banner">Meu exemplo de homem</div>
+
+<div class="container">
+  <h1>Mensagem do Pyetro</h1>
+  <div class="contador" id="contador">Calculando...</div>
+
+  <div class="music-bar">
+    <img src="ppfotofaixa.jpg" alt="Pyetro" />
+    <div class="info">
+      <div class="title">Simple Man</div>
+      <div class="artist">Lynyrd Skynyrd</div>
+    </div>
+    <button class="play-pause-btn" id="play-pause" aria-label="Tocar música">▶</button>
+    <div class="progress-container" id="progress-container">
+      <div class="progress" id="progress"></div>
+    </div>
+  </div>
+  <div class="time-info">
+    <span id="current-time">0:00</span>
+    <span id="duration-time">0:00</span>
+  </div>
+
+  <audio id="musicaPyetro" src="musicaPyetro.mp3"></audio>
+
+  <div class="carousel-container" id="carousel-container">
+    <div class="carousel" id="carousel">
+      <img src="15.jpg" alt="Foto 1" />
+      <img src="16.jpg" alt="Foto 2" />
+      <img src="19.jpg" alt="Foto 3" />
+      <img src="20.jpg" alt="Foto 4" />
+      <img src="21.jpg" alt="Foto 5" />
+      <img src="22.jpg" alt="Foto 6" />
+      <img src="23.jpg" alt="Foto 7" />
+      <img src="24.jpg" alt="Foto 8" />
+      <img src="17.jpg" alt="Foto 9" />
+      <img src="18.jpg" alt="Foto 10" />
+    </div>
+  </div>
+
+  <div class="mensagem-pai">
+Pai, palavras não podem explicar o que eu sinto pelo senhor, amo demais mesmo, todos os dias eu amo ainda mais o senhor, pelo o que senhor é 
+pelo seu esforço cotidiano, por tudo que o senhor ja fez pela nossa família, por tudo que me ensina, tudo que o senhor faz por mim
+pergunto as coisas para o senhor porque sei o quão inteligente o senhor é, e mesmo se eu morrese 10 mil vezes, eu escolheria o senhor, 
+TODAS as vezes, eu tenho orgulho do meu pai, eu amo o senhor, sempre, independente de brigas, discussões ou desentendimentos, eu
+sempre quero seu apoio, em todas as fases da minha vida, você me mostrou o verdadeiro significado de ser um homem, você é minha
+inspiração, você é meu herói, você é o melhor pai que existe, sempre sera, EU AMO O SENHOR
+  </div>
+</div>
+
+<div class="fim-mensagem">
+    <a href="familia.html">Fim da mensagem do Pyetro, clique aqui para ir para a última página</a>
+  </div>
+
+<script>
+  // Contador
+  function atualizarContador() {
+    const inicio = new Date('2008-04-19T07:55:00');
+    const agora = new Date();
+
+    let diff = Math.floor((agora - inicio) / 1000);
+
+    let anos = Math.floor(diff / (60*60*24*365));
+    diff -= anos * 60*60*24*365;
+
+    let dias = Math.floor(diff / (60*60*24));
+    diff -= dias * 60*60*24;
+
+    let horas = Math.floor(diff / (60*60));
+    diff -= horas * 60*60;
+
+    let minutos = Math.floor(diff / 60);
+    let segundos = diff % 60;
+
+    document.getElementById('contador').textContent =
+      `Eu te amo há ${anos} anos, ${dias} dias, ${horas}h ${minutos}m ${segundos}s`;
+  }
+  setInterval(atualizarContador, 1000);
+  atualizarContador();
+
+  // Música
+  const audio = document.getElementById('musicaPyetro');
+  const playPauseBtn = document.getElementById('play-pause');
+  const progress = document.getElementById('progress');
+  const progressContainer = document.getElementById('progress-container');
+  const currentTimeEl = document.getElementById('current-time');
+  const durationTimeEl = document.getElementById('duration-time');
+
+  function formatTime(seconds) {
+    const m = Math.floor(seconds / 60);
+    const s = Math.floor(seconds % 60);
+    return `${m}:${s < 10 ? '0' + s : s}`;
+  }
+
+  audio.addEventListener('loadedmetadata', () => {
+    durationTimeEl.textContent = formatTime(audio.duration);
+  });
+
+  playPauseBtn.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.play();
+      playPauseBtn.textContent = '⏸';
+    } else {
+      audio.pause();
+      playPauseBtn.textContent = '▶';
+    }
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    if(audio.duration){
+      const percent = (audio.currentTime / audio.duration) * 100;
+      progress.style.width = percent + '%';
+      currentTimeEl.textContent = formatTime(audio.currentTime);
+    }
+  });
+
+  progressContainer.addEventListener('click', (e) => {
+    const rect = progressContainer.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    const width = rect.width;
+    if(audio.duration){
+      const newTime = (clickX / width) * audio.duration;
+      audio.currentTime = newTime;
+    }
+  });
+
+  // Carrossel automático com transição suave 1.5s
+  const carousel = document.getElementById('carousel');
+  const totalSlides = carousel.children.length;
+  const slideWidth = 360;
+  let currentIndex = 0;
+
+  function showSlide(index) {
+    carousel.style.transition = 'transform 1.5s ease';
+    currentIndex = index;
+    const offset = -index * slideWidth;
+    carousel.style.transform = `translateX(${offset}px)`;
+  }
+
+  function autoSlide() {
+    if(currentIndex === totalSlides - 1){
+      showSlide(0);
+    } else {
+      showSlide(currentIndex + 1);
+    }
+  }
+
+  setInterval(autoSlide, 1500);
+  showSlide(0);
+</script>
+
+<script>
+ // Cria chuva de emojis 👑 e 💜 caindo na tela
+  const emojis = ['👑', '💜'];
+  const emojiCount = 40; // Quantidade de emojis na chuva
+  const emojiContainer = document.createElement('div');
+  emojiContainer.style.position = 'fixed';
+  emojiContainer.style.top = '0';
+  emojiContainer.style.left = '0';
+  emojiContainer.style.width = '100vw';
+  emojiContainer.style.height = '100vh';
+  emojiContainer.style.pointerEvents = 'none';
+  emojiContainer.style.overflow = 'visible';
+  emojiContainer.style.zIndex = '2000'; // acima do banner vertical
+  document.body.appendChild(emojiContainer);
+
+  function random(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  for(let i = 0; i < emojiCount; i++) {
+    const emoji = document.createElement('div');
+    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    emoji.style.position = 'absolute';
+    emoji.style.fontSize = `${random(16, 32)}px`;
+    emoji.style.left = `${random(0, 100)}vw`;
+    emoji.style.top = `${random(-10, -100)}vh`;
+    emoji.style.opacity = random(0.6, 1);
+    emoji.style.willChange = 'transform, opacity';
+    emojiContainer.appendChild(emoji);
+
+    // Animação usando Web Animations API
+    const duration = random(4000, 8000); // duração entre 4s e 8s
+    const delay = random(0, 8000); // atraso inicial aleatório
+
+    emoji.animate([
+      { transform: `translateY(0vh) rotate(0deg)`, opacity: emoji.style.opacity },
+      { transform: `translateY(110vh) rotate(${random(180, 720)}deg)`, opacity: 0 }
+    ], {
+      duration: duration,
+      iterations: Infinity,
+      delay: delay,
+      easing: 'linear',
+    });
+  }
+</script>
+</body>
+</html>

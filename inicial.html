@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Dia dos Pais</title>
+  <!-- Fonte cursiva elegante via Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #f9f6f2;
+      font-family: sans-serif;
+    }
+
+    header {
+      width: 100%;
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    header h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 5em;
+      color: #2c3e50;
+    }
+
+    .emoji-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .emoji-container a {
+      font-size: 5em;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+
+    .emoji-container a:hover {
+      transform: scale(1.2);
+    }
+
+    .instruction {
+      margin-top: 20px;
+      font-family: Georgia, serif;
+      font-size: 1.2em;
+      color: #333;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Feliz Dia dos Pais</h1>
+  </header>
+  <div class="emoji-container">
+    <a href="principal.html">😎</a>
+    <div class="instruction">
+      Clique no emoji para ver a surpresa que preparamos
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Dia dos Pais - Fotos</title>
+<!-- Importando as fontes Great Vibes e Merriweather do Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Merriweather&display=swap" rel="stylesheet">
+
+<!-- Favicon com emoji coração marrom SVG menor para não cortar -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><text y='28' font-size='24'>🤎</text></svg>" type="image/svg+xml">
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f9f6f2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 64px;
+    color: #003366;
+    margin-bottom: 0;
+  }
+
+  .subtitulo {
+    font-family: 'Merriweather', serif;
+    font-size: 20px;
+    color: #555555;
+    margin-top: 8px;
+    margin-bottom: 30px;
+    max-width: 600px;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .fotos-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  a.foto-box {
+    position: relative;
+    width: 380px;
+    height: 740px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    background: #000;
+    text-decoration: none;
+    cursor: pointer;
+    color: inherit;
+    display: block;
+    border: 2px solid #003366; /* borda fina azul escura */
+  }
+
+  a.foto-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .faixa-nome {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 15px 0;
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    font-size: 36px;
+    font-weight: normal;
+    text-align: center;
+    user-select: none;
+    font-family: 'Great Vibes', cursive;
+  }
+</style>
+</head>
+<body>
+
+<h1>Feliz Dia dos Pais</h1>
+<p class="subtitulo">Escolha as memórias em ordem para ver a mensagem que cada um escreveu para o senhor.</p>
+
+<div class="fotos-container">
+  <a href="felipe.html" class="foto-box">
+    <img src="foto 13.jpg" alt="Felipe">
+    <div class="faixa-nome">Felipe</div>
+  </a>
+
+  <a href="kelly.html" class="foto-box">
+    <img src="foto 1.jpg" alt="Kelly">
+    <div class="faixa-nome">Kelly</div>
+  </a>
+
+  <a href="pyetro.html" class="foto-box">
+    <img src="foto 12.jpg" alt="Pyetro">
+    <div class="faixa-nome">Pyetro</div>
+  </a>
+</div>
+</body>
+</html>

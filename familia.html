@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fim</title>
+
+<link rel="icon" href="https://em-content.zobj.net/thumbs/240/apple/354/brown-heart_1f90e.png" type="image/png" />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet" />
+
+<style>
+  body {
+    margin: 0;
+    background-color: #f9f6f2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #4b2e0e; /* marrom escuro para texto */
+    text-align: center;
+    overflow: hidden;
+    font-family: 'Great Vibes', cursive;
+  }
+  h1 {
+    font-size: 100px;
+    margin: 0;
+    color: #5a3e1b; /* marrom médio */
+  }
+  h2 {
+    font-size: 50px;
+    margin: 10px 0 20px 0;
+    color: #5a3e1b; /* marrom médio */
+  }
+  button {
+    font-family: 'Great Vibes', cursive;
+    font-size: 24px;
+    padding: 10px 30px;
+    background-color: #7b4f24; /* marrom forte */
+    border: none;
+    border-radius: 20px;
+    color: #f9f6f2; /* bege claro */
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(123, 79, 36, 0.6);
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background-color: #5a3e1b; /* marrom médio */
+  }
+  .emoji {
+    position: absolute;
+    top: -50px;
+    font-size: 40px;
+    animation: cair linear infinite;
+  }
+  @keyframes cair {
+    to {
+      transform: translateY(110vh);
+    }
+  }
+</style>
+</head>
+<body>
+  <h1>FIM</h1>
+  <h2>Melhor pai do mundo</h2>
+
+  <button id="playMusicBtn">Tocar Música 🎵</button>
+
+  <audio id="musicaFinal" src="musicaFinal.mp3"></audio>
+
+  <script>
+    const btn = document.getElementById('playMusicBtn');
+    const audio = document.getElementById('musicaFinal');
+
+    btn.addEventListener('click', () => {
+      audio.play();
+      btn.style.display = 'none'; // Esconde o botão após tocar
+    });
+
+    // Emoji chuva
+    const emojis = ["👑", "💗", "💜", "💙", "🤎"];
+    function criarEmoji() {
+      const emoji = document.createElement("div");
+      emoji.className = "emoji";
+      emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      emoji.style.left = Math.random() * 100 + "vw";
+      emoji.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(emoji);
+      setTimeout(() => emoji.remove(), 5000);
+    }
+    setInterval(criarEmoji, 200);
+  </script>
+</body>
+</html>
